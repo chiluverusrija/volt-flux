@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Volt Electronics — India's trusted electronics store. Shop laptops, phones, headphones, smartwatches and more at the best prices.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>⚡ Volt Electronics — Next-Gen Tech Store</title>
+</head>
+
+<body>
+
+    <!-- =====================================================
+         NAVIGATION BAR (sticky top bar)
+         Semantic: <header>, <nav>, <ul>, <li>, <a
+         ===================================================== -->
+    <header id="navbar" role="banner">
+
+        <!-- Logo: anchor tag -->
+        <a href="#home" class="logo" aria-label="Volt Electronics Home">⚡ VOLT</a>
+
+        <!-- Search bar (Amazon-style) -->
+        <div class="search-bar">
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Search for laptops, phones, headphones..."
+                aria-label="Search for products"
+            >
+            <button onclick="searchProducts()" id="search-btn" aria-label="Search">🔍</button>
+        </div>
+
+        <!-- Nav links -->                                                                                                                                                                                                                                                                                                                                                                               
+        <nav aria-label="Main Navigation">
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home"       class="nav-link active-link">Home</a></li>
+                <li><a href="#offers"     class="nav-link">Offers</a></li>
+                <li><a href="#deals"      class="nav-link">Deals</a></li>
+                <li><a href="#shop"       class="nav-link">Shop</a></li>
+                <li><a href="#giftcards"  class="nav-link">Gift Cards</a></li>
+                <li><a href="#reviews"    class="nav-link">Reviews</a></li>
+                <li><a href="#support"    class="nav-link">Support</a></li>
+                <li><a href="#about"      class="nav-link">About</a></li>
+            </ul>
+        </nav>
+
+        <!-- Cart button -->
+        <button class="cart-icon" onclick="goToCart()" id="cart-btn" aria-label="View shopping cart">
+            🛒<span id="cart-count">0</span>
+        </button>
+    </header>
+
+    <!-- =====================================================
+         SCROLLING ANNOUNCEMENT BAR
+         animation: scrollText (keyframes in CSS)
+         ===================================================== -->
+    <div class="ad-bar" aria-live="polite">
+        <div class="ad-text">
+            Flash Sale - Up to ₹5,000 OFF &nbsp;|&nbsp;
+            Free Delivery above Rs.999 &nbsp;|&nbsp;
+            Buy 2 Headphones - Get 1 FREE &nbsp;|&nbsp;
+            Nexus X12 - Just Arrived! &nbsp;|&nbsp;
+            Gift Cards from Rs.500 &nbsp;|&nbsp;
+            Smartwatch Sale - This Week Only! &nbsp;|&nbsp;
+            Gaming Fest - ₹4,000 OFF &nbsp;|&nbsp;
+            Camera Mega Sale - Up to ₹4,000 OFF &nbsp;|&nbsp;
+            Power Banks starting Rs.499 &nbsp;|&nbsp;
+            Flash Sale - Up to ₹5,000 OFF &nbsp;|&nbsp;
+            Free Delivery above Rs.999 &nbsp;|&nbsp;
+        </div>
+    </div>                                                       
+
+    <!-- =====================================================
+         HERO SECTION
+         <h1> heading tag — ONE per page (SEO rule)
+         <p> paragraph tag
+         <a> link tag (buttons)
+         <img> media tag with alt
+         ===================================================== -->
+    <section id="home" class="hero" aria-labelledby="hero-heading">
+
+        <div class="hero-text">
+            <h1 id="hero-heading">
+                Next-Gen Tech,<br>
+                <span class="highlight">Delivered Today.</span>
+            </h1>
+            <p class="hero-sub">Shop laptops, phones, headphones &amp; more<br>at India's best prices — all in one place!</p>
+            <div class="hero-btns">
+                <a href="#shop"  class="btn"           id="hero-shop-btn">Explore Products</a>
+                <a href="#deals" class="btn btn-outline" id="hero-deals-btn">View Deals</a>
+            </div>
+
+            <!-- Trust badges (inline-block items) -->
+            <ul class="trust-badges" aria-label="Trust and quality badges">
+                <li class="badge-item">✅ Genuine Products</li>
+                <li class="badge-item">🚚 Fast Delivery</li>
+                <li class="badge-item">🔄 Easy Returns</li>
+                <li class="badge-item">🔒 Secure Payments</li>
+            </ul>
+        </div>
+
+        <!-- Hero image -->
+        <div class="hero-img-wrap">
+            <img
+                src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=900&q=80"
+                alt="Modern electronic gadgets arranged on a desk — laptops, phones and headphones"
+                class="hero-img"
+                width="900" height="420"
+            >
+        </div>
+    </section>
+
+    <!-- =====================================================
+         CATEGORY QUICK NAV STRIP (Croma-style)
+         Inspired by how Croma and Amazon show category tiles
+         Uses: CSS Grid, <img> with alt, <a> links
+         ===================================================== -->
+    <section class="categories" aria-label="Shop by Category">
+        <h2>Shop by Category</h2>
+
+        <!-- CSS Grid: 8 category tiles -->
+        <div class="cat-grid">
+
+            <a href="#shop" class="cat-tile" onclick="filterProducts(document.getElementById('filter-laptops'),'laptops')" id="cat-laptops" aria-label="Shop Laptops">
+                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=200&q=80" alt="Laptop" class="cat-img">
+                <span class="cat-name">Laptops</span>
+            </a>
+
+            <a href="#shop" class="cat-tile" onclick="filterProducts(document.getElementById('filter-phones'),'phones')" id="cat-phones" aria-label="Shop Phones">
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=200&q=80" alt="Smartphone" class="cat-img">
+                <span class="cat-name">Phones</span>
+            </a>
+
+            <a href="#shop" class="cat-tile" onclick="filterProducts(document.getElementById('filter-audio'),'audio')" id="cat-audio" aria-label="Shop Headphones">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80" alt="Headphones" class="cat-img">
+                <span class="cat-name">Headphones</span>
+            </a>
+
+            <a href="#shop" class="cat-tile" onclick="filterProducts(document.getElementById('filter-wearables'),'wearables')" id="cat-wearables" aria-label="Shop Smartwatches">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=80" alt="Smartwatch" class="cat-img">
+                <span class="cat-name">Smartwatches</span>
+            </a>
+
+            <a href="#shop" class="cat-tile" onclick="filterProducts(document.getElementById('filter-monitors'),'monitors')" id="cat-monitors" aria-label="Shop Monitors">
+                <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=200&q=80" alt="Monitor" class="cat-img">
+                <span class="cat-name">Monitors</span>
+            </a>
+
+            <a href="#shop" class="cat-tile" onclick="filterProducts(document.getElementById('filter-gaming'),'gaming')" id="cat-gaming" aria-label="Shop Gaming">
+                <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=200&q=80" alt="Gaming Controller" class="cat-img">
+                <span class="cat-name">Gaming</span>
+            </a>
+
+            <a href="#shop" class="cat-tile" onclick="filterProducts(document.getElementById('filter-cameras'),'cameras')" id="cat-cameras" aria-label="Shop Cameras">
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=200&q=80" alt="Camera" class="cat-img">
+                <span class="cat-name">Cameras</span>
+            </a>
+
+            <a href="#shop" class="cat-tile" onclick="filterProducts(document.getElementById('filter-all'),'all')" id="cat-all" aria-label="View All Products">
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=200&q=80" alt="All Electronics" class="cat-img">
+                <span class="cat-name">View All</span>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- =====================================================
+         EXCLUSIVE OFFERS SECTION
+         Semantic: <article>, <figure>, <figcaption>
+         Media tags: <img> with alt (accessibility 2.4.1)
+         ===================================================== -->
+    <section id="offers" class="offers-section" aria-label="Exclusive Offers">
+        <h2>🎉 Exclusive Offers This Week</h2>
+        <p class="section-sub">Limited time deals — grab them before they're gone!</p>
+
+        <!-- CSS Grid: 4 offer cards -->
+        <div class="offers-grid">
+
+            <article class="offer-card card-red" aria-label="50 percent OFF on Laptops">
+                <figure class="offer-figure">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&q=80"
+                         alt="Laptop sale — up to 50 percent off" class="offer-img" width="300" height="180">
+
+                </figure>
+                <h3>Laptop Mega Sale</h3>
+                <p>Top brands. Crazy prices. Limited stock only!</p>
+                <a href="#shop" class="btn btn-sm" id="offer-laptop-btn">Shop Laptops</a>
+            </article>
+
+            <article class="offer-card card-purple" aria-label="Buy 2 Get 1 Free on Headphones">
+                <figure class="offer-figure">
+                    <img src="https://images.unsplash.com/photo-1484704849700-f032a568e944?w=300&q=80"
+                         alt="Headphones buy 2 get 1 free offer" class="offer-img" width="300" height="180">
+
+                </figure>
+                <h3>Audio Fest</h3>
+                <p>Buy 2 headphones and get 1 absolutely FREE!</p>
+                <a href="#shop" class="btn btn-sm" id="offer-audio-btn">Grab Deal</a>
+            </article>
+
+            <article class="offer-card card-teal" aria-label="Free Delivery offer">
+                <figure class="offer-figure">
+                    <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=300&q=80"
+                         alt="Free delivery box" class="offer-img" width="300" height="180">
+
+                </figure>
+                <h3>Free Delivery</h3>
+                <p>On all orders above ₹999. Shop now, save more!</p>
+                <a href="#shop" class="btn btn-sm" id="offer-delivery-btn">Shop Now</a>
+            </article>
+
+            <article class="offer-card card-orange" aria-label="Phone Exchange save 5000">
+                <figure class="offer-figure">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&q=80"
+                         alt="Phone exchange offer" class="offer-img" width="300" height="180">
+
+                </figure>
+                <h3>Phone Exchange</h3>
+                <p>Trade your old phone and save ₹5,000 instantly!</p>
+                <a href="#shop" class="btn btn-sm" id="offer-exchange-btn">Exchange Now</a>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- =====================================================
+         WHY CHOOSE VOLT? — Features section (inspired by Croma)
+         Uses: CSS Grid, <article>, <h3>, <p>
+         ===================================================== -->
+    <section class="why-volt" aria-label="Why Choose Volt Electronics">
+        <h2>⭐ Why Choose Volt?</h2>
+        <p class="section-sub">We're not just a store — we're your tech partner.</p>
+
+        <!-- CSS Grid: 4 feature cards -->
+        <div class="why-grid">
+
+            <article class="why-card" aria-label="100 percent Genuine Products">
+                <div class="why-icon" aria-hidden="true">✅</div>
+                <h3>100% Genuine</h3>
+                <p>Every product we sell is brand new, genuine, and comes with a manufacturer warranty. No fakes, ever.</p>
+            </article>
+
+            <article class="why-card" aria-label="Same Day Delivery">
+                <div class="why-icon" aria-hidden="true">🚀</div>
+                <h3>Same-Day Delivery</h3>
+                <p>Order before 2 PM and receive your product the same evening in selected cities across India.</p>
+            </article>
+
+            <article class="why-card" aria-label="EMI options available">
+                <div class="why-icon" aria-hidden="true">💳</div>
+                <h3>Easy EMI Options</h3>
+                <p>No-cost EMI available for orders above ₹5,000. Split your payments across 3, 6 or 12 months.</p>
+            </article>
+
+            <article class="why-card" aria-label="Expert support 24 7">
+                <div class="why-icon" aria-hidden="true">🎯</div>
+                <h3>Expert Support</h3>
+                <p>Stuck on something? Our tech experts are available 24/7 via chat, call or email to help you out.</p>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- =====================================================
+         DEALS SECTION — with countdown timer
+         Flexbox layout, <article>, heading tags, paragraph tags
+         ===================================================== -->
+    <section id="deals" class="deals" aria-label="Special Deals">
+        <h2>🌟 Special Deals</h2>
+        <p class="section-sub">Today's hottest discounts — live countdown running!</p>
+
+        <!-- Flexbox: deal cards side by side -->
+        <div class="deal-cards">
+
+            <article class="deal-card" id="deal-laptop">
+                <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=280&q=80"
+                     alt="Laptop on sale" class="deal-img" width="280" height="160">
+                <h3>Laptop Sale</h3>
+                <p>Up to ₹3,000 OFF on all laptops. Limited stock!</p>
+
+                <a href="#shop" class="btn" id="deal-laptop-btn">Shop Now</a>
+            </article>
+
+            <article class="deal-card" id="deal-audio">
+                <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=280&q=80"
+                     alt="Headphones audio fest deal" class="deal-img" width="280" height="160">
+                <h3>Audio Fest</h3>
+                <p>Buy 2 Headphones and get 1 FREE today only!</p>
+
+                <a href="#shop" class="btn" id="deal-audio-btn">Grab Deal</a>
+            </article>
+
+            <article class="deal-card" id="deal-gaming">
+                <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=280&q=80"
+                     alt="Gaming controller deal" class="deal-img" width="280" height="160">
+                <h3>Gaming Fest</h3>
+                <p>Controllers, headsets &amp; more — up to ₹4,000 OFF</p>
+
+                <a href="#shop" class="btn" id="deal-gaming-btn">Play &amp; Save</a>
+            </article>
+
+        </div>
+
+        <!-- Countdown Timer -->
+        <div class="countdown-box" aria-live="polite" aria-label="Sale countdown timer">
+            <p> Sale ends in:</p>
+            <div class="countdown">
+                <div class="time-box"><span id="hours">08</span><small>Hours</small></div>
+                <span class="colon" aria-hidden="true">:</span>
+                <div class="time-box"><span id="mins">45</span><small>Mins</small></div>
+                <span class="colon" aria-hidden="true">:</span>
+                <div class="time-box"><span id="secs">00</span><small>Secs</small></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         SHOP / PRODUCTS SECTION — Main product grid
+         CSS Grid, filter buttons, <img> with alt
+         ===================================================== -->
+    <section id="shop" class="shop" aria-label="Shop Products">
+        <h2>🛍️ Our Products</h2>
+        <p class="section-sub">Browse our full collection — filter by category!</p>
+
+        <!-- Search result message (shown when searching) -->
+        <p id="search-result-msg" class="search-result-msg" style="display:none;"></p>
+
+        <!-- Filter Buttons (:hover, :focus in CSS) -->
+        <div class="filter-row" role="group" aria-label="Filter products by category">
+            <button class="filter-btn active" onclick="filterProducts(this,'all')"       id="filter-all">All</button>
+            <button class="filter-btn" onclick="filterProducts(this,'laptops')"           id="filter-laptops">💻 Laptops</button>
+            <button class="filter-btn" onclick="filterProducts(this,'audio')"             id="filter-audio">🎧 Headphones</button>
+            <button class="filter-btn" onclick="filterProducts(this,'wearables')"         id="filter-wearables">⌚ Smartwatches</button>
+            <button class="filter-btn" onclick="filterProducts(this,'phones')"            id="filter-phones">📱 Phones</button>
+            <button class="filter-btn" onclick="filterProducts(this,'monitors')"          id="filter-monitors">🖥️ Monitors</button>
+            <button class="filter-btn" onclick="filterProducts(this,'gaming')"            id="filter-gaming">🎮 Gaming</button>
+            <button class="filter-btn" onclick="filterProducts(this,'cameras')"           id="filter-cameras">📷 Cameras</button>
+        </div>
+
+        <!-- Product Grid (CSS Grid) -->
+        <div class="product-grid" id="product-grid">
+
+            <!-- Product 1: Laptop -->
+            <article class="product-card" data-cat="laptops" data-name="quantum laptop pro" aria-label="Quantum Laptop Pro product card">
+
+                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=280&q=80"
+                     alt="Quantum Laptop Pro silver laptop on a desk" class="product-img" width="280" height="180">
+                <span class="brand-tag">Dell</span>
+                <h3>Quantum Laptop Pro</h3>
+                <p class="tag">Laptops</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹1,24,999</s> <strong>₹87,499</strong></p>
+                <button onclick="addToCart('Quantum Laptop Pro', 87499, '💻')" id="add-laptop-pro">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 2: Headphones -->
+            <article class="product-card" data-cat="audio" data-name="sonic headphones sony" aria-label="Sonic Headphones product card">
+
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=280&q=80"
+                     alt="Sonic wireless over-ear headphones gold and black" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Sony</span>
+                <h3>Sonic Headphones</h3>
+                <p class="tag">Headphones</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹24,999</s> <strong>₹20,999</strong></p>
+                <button onclick="addToCart('Sonic Headphones', 20999, '🎧')" id="add-sonic">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 3: Smartwatch -->
+            <article class="product-card" data-cat="wearables" data-name="aura smartwatch samsung" aria-label="Aura Smartwatch product card">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=280&q=80"
+                     alt="Aura smartwatch with metal band" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Apple</span>
+                <h3>Aura Smartwatch</h3>
+                <p class="tag">Smartwatches</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹18,999</s> <strong>₹15,999</strong></p>
+                <button onclick="addToCart('Aura Smartwatch', 15999, '⌚')" id="add-aura">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 4: Phone -->
+            <article class="product-card" data-cat="phones" data-name="nexus x12 phone oneplus" aria-label="Nexus X12 Phone product card">
+
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=280&q=80"
+                     alt="Nexus X12 smartphone edge-to-edge display" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Samsung</span>
+                <h3>Nexus X12 Phone</h3>
+                <p class="tag">Smartphones</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹84,999</s> <strong>₹69,999</strong></p>
+                <button onclick="addToCart('Nexus X12 Phone', 69999, '📱')" id="add-nexus">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 5: Monitor -->
+            <article class="product-card" data-cat="monitors" data-name="ultraview monitor lg" aria-label="UltraView Monitor product card">
+
+                <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=280&q=80"
+                     alt="UltraView 27 inch widescreen monitor" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ LG</span>
+                <h3>UltraView 27" Monitor</h3>
+                <p class="tag">Monitors</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹37,999</s> <strong>₹31,999</strong></p>
+                <button onclick="addToCart('UltraView Monitor', 31999, '🖥️')" id="add-monitor">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 6: Gaming Controller -->
+            <article class="product-card" data-cat="gaming" data-name="bladex controller razer" aria-label="BladeX Controller product card">
+
+                <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=280&q=80"
+                     alt="BladeX wireless gaming controller black" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Razer</span>
+                <h3>BladeX Controller</h3>
+                <p class="tag">Gaming</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹7,999</s> <strong>₹6,499</strong></p>
+                <button onclick="addToCart('BladeX Controller', 6499, '🎮')" id="add-bladex">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 7: Slim Laptop -->
+            <article class="product-card" data-cat="laptops" data-name="slimbook air apple laptop macbook" aria-label="SlimBook Air laptop product card">
+
+                <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=280&q=80"
+                     alt="SlimBook Air ultra-thin laptop in white" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Apple</span>
+                <h3>SlimBook Air</h3>
+                <p class="tag">Laptops</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹89,999</s> <strong>₹74,999</strong></p>
+                <button onclick="addToCart('SlimBook Air', 74999, '💻')" id="add-slimbook">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 8: Fitness Band -->
+            <article class="product-card" data-cat="wearables" data-name="fitpro band xiaomi mi fitness" aria-label="FitPro Band product card">
+
+                <img src="https://images.unsplash.com/photo-1510017803434-a899398421b3?w=280&q=80"
+                     alt="FitPro fitness tracker band on a wrist" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Garmin</span>
+                <h3>FitPro Band</h3>
+                <p class="tag">Wearables</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹4,999</s> <strong>₹3,499</strong></p>
+                <button onclick="addToCart('FitPro Band', 3499, '⌚')" id="add-fitpro">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 9: Camera -->
+            <article class="product-card" data-cat="cameras" data-name="pixelshot dslr nikon camera" aria-label="PixelShot DSLR Camera product card">
+
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=280&q=80"
+                     alt="PixelShot DSLR camera with lens" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Canon</span>
+                <h3>PixelShot DSLR</h3>
+                <p class="tag">Cameras</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹59,999</s> <strong>₹49,999</strong></p>
+                <button onclick="addToCart('PixelShot DSLR', 49999, '📷')" id="add-camera">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 10: True Wireless Earbuds -->
+            <article class="product-card" data-cat="audio" data-name="airwave earbuds boat wireless" aria-label="AirWave Earbuds product card">
+
+                <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=280&q=80"
+                     alt="AirWave true wireless earbuds in white case" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Bose</span>
+                <h3>AirWave Earbuds</h3>
+                <p class="tag">Headphones</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹9,999</s> <strong>₹7,499</strong></p>
+                <button onclick="addToCart('AirWave Earbuds', 7499, '🎧')" id="add-earbuds">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 11: Gaming Headset -->
+            <article class="product-card" data-cat="gaming" data-name="storm corsair gaming headset" aria-label="Storm Gaming Headset product card">
+                <img src="https://images.unsplash.com/photo-1599669454699-248893623440?w=280&q=80"
+                     alt="Storm RGB gaming headset red and black" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Corsair</span>
+                <h3>Storm Gaming Headset</h3>
+                <p class="tag">Gaming</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹5,999</s> <strong>₹4,499</strong></p>
+                <button onclick="addToCart('Storm Gaming Headset', 4499, '🎮')" id="add-headset">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 12: Power Bank — FIXED IMAGE URL -->
+            <article class="product-card" data-cat="wearables" data-name="powermax anker bank portable charger" aria-label="PowerMax Bank product card">
+
+                <img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=280&q=80"
+                     alt="PowerMax portable power bank charger black" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Anker</span>
+                <h3>PowerMax 20000mAh</h3>
+                <p class="tag">Accessories</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹2,499</s> <strong>₹1,799</strong></p>
+                <button onclick="addToCart('PowerMax Bank', 1799, '🔋')" id="add-powerbank">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 13: Tablet -->
+            <article class="product-card" data-cat="phones" data-name="nexpad pro tablet lenovo android" aria-label="NexPad Pro Tablet product card">
+
+                <img src="https://images.unsplash.com/photo-1561154464-82e9adf32764?w=280&q=80"
+                     alt="NexPad Pro Android tablet with stylus" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Apple</span>
+                <h3>NexPad Pro Tablet</h3>
+                <p class="tag">Tablets</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹39,999</s> <strong>₹32,999</strong></p>
+                <button onclick="addToCart('NexPad Pro Tablet', 32999, '📱')" id="add-tablet">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 14: Bluetooth Speaker -->
+            <article class="product-card" data-cat="audio" data-name="bassboost jbl bluetooth speaker portable" aria-label="BassBoost Speaker product card">
+
+                <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?w=280&q=80"
+                     alt="BassBoost portable Bluetooth speaker" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ JBL</span>
+                <h3>BassBoost Speaker</h3>
+                <p class="tag">Speakers</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹6,499</s> <strong>₹4,999</strong></p>
+                <button onclick="addToCart('BassBoost Speaker', 4999, '🔊')" id="add-speaker">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 15: WiFi Router — FIXED IMAGE URL -->
+            <article class="product-card" data-cat="wearables" data-name="speednet tplink wifi router mesh" aria-label="SpeedNet WiFi Router product card">
+                <img src="https://images.unsplash.com/photo-1606904825846-647eb07f5be2?w=280&q=80"
+                     alt="SpeedNet dual-band WiFi 6 router" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ ASUS</span>
+                <h3>SpeedNet WiFi 6 Router</h3>
+                <p class="tag">Networking</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹8,999</s> <strong>₹6,999</strong></p>
+                <button onclick="addToCart('SpeedNet Router', 6999, '📡')" id="add-router">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 17: Mechanical Keyboard -->
+            <article class="product-card" data-cat="gaming" data-name="keyforce logitech mechanical keyboard rgb gaming" aria-label="KeyForce Mechanical Keyboard product card">
+
+                <img src="https://images.unsplash.com/photo-1541140532154-b024d705b90a?w=280&q=80"
+                     alt="KeyForce RGB mechanical gaming keyboard" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Logitech</span>
+                <h3>KeyForce RGB Keyboard</h3>
+                <p class="tag">Gaming</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹5,499</s> <strong>₹3,999</strong></p>
+                <button onclick="addToCart('KeyForce RGB Keyboard', 3999, '⌨️')" id="add-keyboard">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 18: Gaming Mouse -->
+            <article class="product-card" data-cat="gaming" data-name="swiftstrike hyperx gaming mouse wireless rgb" aria-label="SwiftStrike Gaming Mouse product card">
+                <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=280&q=80"
+                     alt="SwiftStrike wireless gaming mouse with RGB" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Razer</span>
+                <h3>SwiftStrike Gaming Mouse</h3>
+                <p class="tag">Gaming</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹3,999</s> <strong>₹2,799</strong></p>
+                <button onclick="addToCart('SwiftStrike Gaming Mouse', 2799, '🖱️')" id="add-mouse">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 19: Webcam — FIXED IMAGE URL -->
+            <article class="product-card" data-cat="cameras" data-name="clarivue logitech 4k webcam streaming" aria-label="ClariVue 4K Webcam product card">
+
+                <img src="https://images.unsplash.com/photo-1563203369-26f2e4a5ccf7?w=280&q=80"
+                     alt="ClariVue 4K USB webcam for streaming" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Logitech</span>
+                <h3>ClariVue 4K Webcam</h3>
+                <p class="tag">Cameras</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹7,499</s> <strong>₹5,999</strong></p>
+                <button onclick="addToCart('ClariVue 4K Webcam', 5999, '📸')" id="add-webcam">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 20: Mini Projector -->
+            <article class="product-card" data-cat="monitors" data-name="lumipix epson mini projector portable home theater" aria-label="LumiPix Mini Projector product card">
+
+                <img src="https://images.unsplash.com/photo-1534040385115-33dcb3acba5b?w=280&q=80"
+                     alt="LumiPix portable mini projector" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ BenQ</span>
+                <h3>LumiPix Mini Projector</h3>
+                <p class="tag">Projectors</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹18,999</s> <strong>₹14,499</strong></p>
+                <button onclick="addToCart('LumiPix Projector', 14499, '📽️')" id="add-projector">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 21: Action Camera -->
+            <article class="product-card" data-cat="cameras" data-name="actionx gopro action camera 4k waterproof" aria-label="ActionX Pro Camera product card">
+
+                <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=280&q=80"
+                     alt="ActionX Pro 4K waterproof action camera" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ GoPro</span>
+                <h3>ActionX Pro 4K Camera</h3>
+                <p class="tag">Cameras</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹28,999</s> <strong>₹22,999</strong></p>
+                <button onclick="addToCart('ActionX Pro Camera', 22999, '📷')" id="add-action-cam">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 22: Budget 5G Phone -->
+            <article class="product-card" data-cat="phones" data-name="sparkx realme budget smartphone 5g" aria-label="SparkX 5G Phone product card">
+
+                <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=280&q=80"
+                     alt="SparkX affordable 5G smartphone in blue" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Samsung</span>
+                <h3>SparkX 5G Phone</h3>
+                <p class="tag">Smartphones</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹19,999</s> <strong>₹15,499</strong></p>
+                <button onclick="addToCart('SparkX 5G Phone', 15499, '📱')" id="add-sparkx">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 23: Curved Gaming Monitor -->
+            <article class="product-card" data-cat="monitors" data-name="curveview samsung 32 inch curved gaming monitor" aria-label="CurveView 32 inch Monitor product card">
+
+                <img src="https://images.unsplash.com/photo-1547119957-637f8679db1e?w=280&q=80"
+                     alt="CurveView 32 inch curved gaming monitor" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Samsung</span>
+                <h3>CurveView 32" Monitor</h3>
+                <p class="tag">Monitors</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹54,999</s> <strong>₹44,999</strong></p>
+                <button onclick="addToCart('CurveView 32 Monitor', 44999, '🖥️')" id="add-curved">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 24: Smart Speaker — FIXED IMAGE URL -->
+            <article class="product-card" data-cat="audio" data-name="voltspeak amazon echo smart speaker voice assistant" aria-label="VoltSpeak Smart Speaker product card">
+
+                <img src="https://images.unsplash.com/photo-1543512214-318c7553f230?w=280&q=80"
+                     alt="VoltSpeak smart speaker with voice assistant on table" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Bose</span>
+                <h3>VoltSpeak Smart Speaker</h3>
+                <p class="tag">Speakers</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹5,999</s> <strong>₹4,299</strong></p>
+                <button onclick="addToCart('VoltSpeak Smart Speaker', 4299, '🔊')" id="add-smartspk">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 25: iPad -->
+            <article class="product-card" data-cat="phones" data-name="ipad pro tablet apple" aria-label="iPad Pro product card">
+
+                <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=280&q=80"
+                     alt="Apple iPad Pro with stylus" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Apple</span>
+                <h3>iPad Pro 11"</h3>
+                <p class="tag">Tablets</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹89,999</s> <strong>₹79,499</strong></p>
+                <button onclick="addToCart('iPad Pro 11', 79499, '📱')" id="add-ipad">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 26: Mirrorless Camera -->
+            <article class="product-card" data-cat="cameras" data-name="sony alpha a7 iii mirrorless camera" aria-label="Sony Alpha a7 III product card">
+                <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=280&q=80"
+                     alt="Sony Alpha a7 III mirrorless camera" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Sony</span>
+                <h3>Sony Alpha a7 III</h3>
+                <p class="tag">Cameras</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹1,49,999</s> <strong>₹1,34,999</strong></p>
+                <button onclick="addToCart('Sony Alpha a7 III', 134999, '📷')" id="add-sony-camera">Add to Cart 🛒</button>
+            </article>
+
+           
+
+            <!-- Product 28: Drone -->
+            <article class="product-card" data-cat="cameras" data-name="dji mavic 3 drone 4k" aria-label="DJI Mavic 3 Drone product card">
+
+                <img src="https://images.unsplash.com/photo-1579829366248-204fe8413f31?w=280&q=80"
+                     alt="DJI Mavic 3 Drone" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ DJI</span>
+                <h3>DJI Mavic 3 Drone</h3>
+                <p class="tag">Drones</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹1,89,999</s> <strong>₹1,64,999</strong></p>
+                <button onclick="addToCart('DJI Mavic 3', 164999, '🚁')" id="add-drone">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 29: Soundbar -->
+            <article class="product-card" data-cat="audio" data-name="samsung q990b soundbar dolby atmos" aria-label="Samsung Q990B Soundbar product card">
+
+                <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?w=280&q=80"
+                     alt="Samsung Q990B Soundbar with Subwoofer" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Samsung</span>
+                <h3>Samsung Q990B Soundbar</h3>
+                <p class="tag">Speakers</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹1,19,999</s> <strong>₹99,999</strong></p>
+                <button onclick="addToCart('Samsung Soundbar', 99999, '🔈')" id="add-soundbar">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 30: VR Headset -->
+            <article class="product-card" data-cat="gaming" data-name="meta quest 3 vr headset virtual reality" aria-label="Meta Quest 3 VR Headset product card">
+
+                <img src="https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?w=280&q=80"
+                     alt="Meta Quest 3 Virtual Reality Headset" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Meta</span>
+                <h3>Meta Quest 3 VR</h3>
+                <p class="tag">Gaming</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹54,999</s> <strong>₹49,999</strong></p>
+                <button onclick="addToCart('Meta Quest 3', 49999, '🥽')" id="add-vr">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 31: Portable SSD -->
+            <article class="product-card" data-cat="accessories" data-name="sandisk extreme pro portable ssd 2tb" aria-label="SanDisk Extreme Pro SSD product card">
+
+                <img src="https://images.unsplash.com/photo-1531492746076-161ca9bcad58?w=280&q=80"
+                     alt="SanDisk Extreme Pro Portable SSD" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ SanDisk</span>
+                <h3>SanDisk Extreme 2TB</h3>
+                <p class="tag">Storage</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹24,999</s> <strong>₹18,999</strong></p>
+                <button onclick="addToCart('SanDisk SSD 2TB', 18999, '💾')" id="add-ssd-2tb">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 32: Smart Display -->
+            <article class="product-card" data-cat="smart-home" data-name="google nest hub max smart display" aria-label="Google Nest Hub Max product card">
+                <img src="https://images.unsplash.com/photo-1558089687-f282ffcbc126?w=280&q=80"
+                     alt="Google Nest Hub Max smart display" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Google</span>
+                <h3>Google Nest Hub Max</h3>
+                <p class="tag">Smart Home</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹22,999</s> <strong>₹19,499</strong></p>
+                <button onclick="addToCart('Nest Hub Max', 19499, '📺')" id="add-nest-hub">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 33: Folding Phone -->
+            <article class="product-card" data-cat="phones" data-name="samsung galaxy z fold 5 smartphone" aria-label="Samsung Galaxy Z Fold 5 product card">
+
+                <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=280&q=80"
+                     alt="Samsung Galaxy Z Fold 5 smartphone" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Samsung</span>
+                <h3>Galaxy Z Fold 5</h3>
+                <p class="tag">Smartphones</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹1,64,999</s> <strong>₹1,54,999</strong></p>
+                <button onclick="addToCart('Galaxy Z Fold 5', 154999, '📱')" id="add-fold">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 34: E-Reader -->
+            <article class="product-card" data-cat="tablets" data-name="amazon kindle paperwhite e-reader" aria-label="Kindle Paperwhite product card">
+                <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=280&q=80"
+                     alt="Amazon Kindle Paperwhite e-reader" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Amazon</span>
+                <h3>Kindle Paperwhite</h3>
+                <p class="tag">E-Readers</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹13,999</s> <strong>₹11,999</strong></p>
+                <button onclick="addToCart('Kindle Paperwhite', 11999, '📖')" id="add-kindle">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 35: Lenovo Laptop -->
+            <article class="product-card" data-cat="laptops" data-name="lenovo thinkpad x1 carbon laptop" aria-label="Lenovo ThinkPad X1 Carbon product card">
+
+                <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=280&q=80"
+                     alt="Lenovo ThinkPad X1 Carbon" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Lenovo</span>
+                <h3>Lenovo ThinkPad X1</h3>
+                <p class="tag">Laptops</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹1,45,999</s> <strong>₹1,25,999</strong></p>
+                <button onclick="addToCart('Lenovo ThinkPad X1', 125999, '💻')" id="add-lenovo">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 36: Dell Laptop -->
+            <article class="product-card" data-cat="laptops" data-name="dell xps 13 plus laptop" aria-label="Dell XPS 13 Plus product card">
+                <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=280&q=80"
+                     alt="Dell XPS 13 Plus" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Dell</span>
+                <h3>Dell XPS 13 Plus</h3>
+                <p class="tag">Laptops</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹1,69,999</s> <strong>₹1,49,999</strong></p>
+                <button onclick="addToCart('Dell XPS 13 Plus', 149999, '💻')" id="add-dell">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 37: HP Laptop -->
+            <article class="product-card" data-cat="laptops" data-name="hp spectre x360 laptop" aria-label="HP Spectre x360 product card">
+
+                <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=280&q=80"
+                     alt="HP Spectre x360" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ HP</span>
+                <h3>HP Spectre x360</h3>
+                <p class="tag">Laptops</p>
+                <div class="star-row">⭐ 4.5 / 5</div>
+                <p class="price"><s>₹1,35,999</s> <strong>₹1,15,999</strong></p>
+                <button onclick="addToCart('HP Spectre x360', 115999, '💻')" id="add-hp">Add to Cart 🛒</button>
+            </article>
+
+            <!-- Product 38: Gaming Console -->
+            <article class="product-card" data-cat="gaming" data-name="nintendo switch oled gaming console" aria-label="Nintendo Switch OLED product card">
+
+                <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=280&q=80"
+                     alt="Nintendo Switch OLED gaming console" class="product-img" width="280" height="180">
+                <span class="brand-tag">🏷️ Nintendo</span>
+                <h3>Nintendo Switch OLED</h3>
+                <p class="tag">Gaming</p>
+                <div class="star-row">⭐ 5.0 / 5</div>
+                <p class="price"><s>₹34,999</s> <strong>₹29,999</strong></p>
+                <button onclick="addToCart('Switch OLED', 29999, '🎮')" id="add-switch">Add to Cart 🛒</button>
+            </article>
+
+        </div>
+    </section>
+
+
+
+
+    <!-- =====================================================
+         GIFT CARDS SECTION
+         CSS Grid, <table> (2.2), <ol> list
+         ===================================================== -->
+    <section id="giftcards" class="giftcards" aria-label="Gift Cards">
+        <h2>💳 Gift Cards</h2>
+        <p class="section-sub">The perfect gift for any tech lover — choose your amount!</p>
+
+        <!-- CSS Grid: 4 gift cards -->
+        <div class="giftcard-grid">
+
+            <article class="giftcard" id="gc-500" aria-label="Volt gift card worth 500 rupees">
+                <div class="gc-inner gc-blue">
+                    <div class="gc-logo">⚡ VOLT</div>
+                    <div class="gc-amount">₹500</div>
+                    <p class="gc-desc">Perfect starter gift</p>
+                    <button onclick="buyGiftCard('₹500')" class="gc-btn" id="gc-btn-500">Add to Cart 🛒</button>
+                </div>
+            </article>
+
+            <article class="giftcard" id="gc-1000" aria-label="Volt gift card worth 1000 rupees most popular">
+                <div class="gc-inner gc-popular">
+                    <div class="gc-badge-top">⭐ Most Popular</div>
+                    <div class="gc-logo">⚡ VOLT</div>
+                    <div class="gc-amount">₹1,000</div>
+                    <p class="gc-desc">Great for accessories</p>
+                    <button onclick="buyGiftCard('₹1,000')" class="gc-btn" id="gc-btn-1000">Add to Cart 🛒</button>
+                </div>
+            </article>
+
+            <article class="giftcard" id="gc-2000" aria-label="Volt gift card worth 2000 rupees">
+                <div class="gc-inner gc-teal">
+                    <div class="gc-logo">⚡ VOLT</div>
+                    <div class="gc-amount">₹2,000</div>
+                    <p class="gc-desc">For gadget enthusiasts</p>
+                    <button onclick="buyGiftCard('₹2,000')" class="gc-btn" id="gc-btn-2000">Add to Cart 🛒</button>
+                </div>
+            </article>
+
+            <article class="giftcard" id="gc-5000" aria-label="Volt gift card worth 5000 rupees premium">
+                <div class="gc-inner gc-premium">
+                    <div class="gc-badge-top">🏆 Premium</div>
+                    <div class="gc-logo">⚡ VOLT</div>
+                    <div class="gc-amount">₹5,000</div>
+                    <p class="gc-desc">Shop anything you love</p>
+                    <button onclick="buyGiftCard('₹5,000')" class="gc-btn" id="gc-btn-5000">Add to Cart 🛒</button>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- Table + ordered list for gift card info -->
+        <div class="gc-info-wrap">
+
+            <!-- How it works — ordered list -->
+            <div class="gc-steps">
+                <h3>How Gift Cards Work</h3>
+                <ol class="gc-ol">
+                    <li>Choose your gift card amount above</li>
+                    <li>Click "Buy Now" and complete payment</li>
+                    <li>Receive a unique code via email instantly</li>
+                    <li>Apply the code at checkout to redeem</li>
+                </ol>
+            </div>
+
+            <!-- Details table -->
+            <table class="gc-table" aria-label="Gift Card Terms Table">
+                <thead>
+                    <tr>
+                        <th scope="col">Feature</th>
+                        <th scope="col">Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Validity</td><td>12 months from purchase date</td></tr>
+                    <tr><td>Usage</td><td>Any product on Volt Electronics</td></tr>
+                    <tr><td>Delivery</td><td>Instant email delivery</td></tr>
+                    <tr><td>Stackable?</td><td>Yes — multiple cards per order</td></tr>
+                    <tr><td>Refundable?</td><td>Non-refundable once purchased</td></tr>
+                </tbody>
+            </table>
+
+        </div>
+    </section>
+
+    <!-- =====================================================
+         CUSTOMER REVIEWS / TESTIMONIALS
+         CSS Grid, <blockquote>, <figure>, <img> with alt
+         ===================================================== -->
+    <section id="reviews" class="reviews" aria-label="Customer Reviews">
+        <h2>💬 What Our Customers Say</h2>
+        <p class="section-sub">Real reviews from real buyers. We let our customers do the talking!</p>
+
+        <!-- CSS Grid: 3 review cards -->
+        <div class="reviews-grid">
+
+            <!-- Review 1 -->
+            <article class="review-card" aria-label="Review by Priya Sharma">
+                <div class="reviewer-top">
+                    <div>
+                        <p class="reviewer-name">Srija</p>
+                        <p class="reviewer-loc">📍 Hyderabad</p>
+                    </div>
+                </div>
+                <div class="review-stars" aria-label="5 stars">5 Stars</div>
+                <!-- <blockquote> is the right semantic tag for a quoted review -->
+                <blockquote class="review-text">
+                    "Ordered the Quantum Laptop Pro and it arrived the next day! Packaging was
+                    excellent and the product is exactly as described. Volt is now my go-to
+                    electronics store. Highly recommended!"
+                </blockquote>
+                <p class="review-product">Purchased: Quantum Laptop Pro</p>
+            </article>
+
+            <!-- Review 2 -->
+            <article class="review-card review-featured" aria-label="Review by Rahul Mehta">
+                <div class="reviewer-top">
+                    <div>
+                        <p class="reviewer-name">Hansika</p>
+                        <p class="reviewer-loc">📍 Mumbai</p>
+                    </div>
+                </div>
+                <div class="review-stars" aria-label="5 stars">5 Stars</div>
+                <blockquote class="review-text">
+                    "Got the Sonic Headphones during the Audio Fest and saved ₹4,000. The
+                    sound quality is absolutely incredible. Customer support helped me
+                    choose the right product. 10/10 shopping experience!"
+                </blockquote>
+                <p class="review-product">Purchased: Sonic Headphones</p>
+                <span class="featured-badge">⭐ Top Review</span>
+            </article>
+
+            <!-- Review 3 -->
+            <article class="review-card" aria-label="Review by Ananya Reddy">
+                <div class="reviewer-top">
+                    <div>
+                        <p class="reviewer-name">Meghana</p>
+                        <p class="reviewer-loc">📍 Bengaluru</p>
+                    </div>
+                </div>
+                <div class="review-stars" aria-label="4 stars">4 Stars</div>
+                <blockquote class="review-text">
+                    "Bought the Nexus X12 as a gift for my brother. The gift card feature
+                    is super convenient. Price was competitive and delivery was swift.
+                    Will definitely shop again at Volt!"
+                </blockquote>
+                <p class="review-product">Purchased: Nexus X12 Phone + Gift Card</p>
+            </article>
+
+        </div>
+
+        <!-- Overall rating summary bar -->
+        <div class="rating-summary" aria-label="Overall rating summary">
+            <div class="rating-big">4.8 Stars</div>
+            <div class="rating-bars">
+                <div class="rbar-row"><span>5 Stars</span><div class="rbar"><div class="rbar-fill" style="width:75%"></div></div><span>75</span></div>
+                <div class="rbar-row"><span>4 Stars</span><div class="rbar"><div class="rbar-fill" style="width:18%"></div></div><span>18</span></div>
+                <div class="rbar-row"><span>3 Stars</span><div class="rbar"><div class="rbar-fill" style="width:5%"></div></div><span>5</span></div>
+                <div class="rbar-row"><span>2 Stars</span><div class="rbar"><div class="rbar-fill" style="width:1%"></div></div><span>1</span></div>
+                <div class="rbar-row"><span>1 Star</span><div class="rbar"><div class="rbar-fill" style="width:1%"></div></div><span>1</span></div>
+            </div>
+            <p class="rating-count">Based on <strong>12,400+</strong> verified reviews</p>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         NEWSLETTER SECTION
+         <form>, <input type="email">, <button>
+         ===================================================== -->
+    <section class="newsletter" aria-label="Newsletter Signup">
+        <div class="newsletter-inner">
+            <div class="newsletter-text">
+                <h2>📬 Stay in the Loop!</h2>
+                <p>Subscribe to get exclusive deals, new arrivals and tech tips delivered straight to your inbox.</p>
+                <!-- Unordered list of benefits -->
+                <ul class="newsletter-perks">
+                    <li>🎁 Welcome coupon worth ₹200</li>
+                    <li>🔥 Early access to flash sales</li>
+                    <li>📱 New product launch alerts</li>
+                </ul>
+            </div>
+            <!-- Newsletter form -->
+            <form class="newsletter-form" id="newsletter-form" onsubmit="subscribeNewsletter(event)" novalidate>
+                <label for="newsletter-email" class="sr-only">Email address</label>
+                <input
+                    type="email"
+                    id="newsletter-email"
+                    name="email"
+                    placeholder="Enter your email address..."
+                    required
+                    aria-label="Enter email to subscribe"
+                >
+                <button type="submit" id="newsletter-btn">Subscribe 🚀</button>
+                <p id="newsletter-msg" class="newsletter-msg" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         CART SECTION
+         Flexbox, aria-live for accessibility
+         ===================================================== -->
+    <section id="cart-section" class="cart-section" aria-label="Shopping Cart">
+        <h2>🛒 Your Cart</h2>
+        <p id="empty-msg" class="empty-msg">Your cart is empty. Add some products above! 😊</p>
+        <div id="cart-list" aria-live="polite"></div>
+        <div id="cart-total" class="cart-total" style="display:none;" aria-label="Cart total amount">
+            <strong>Total: ₹<span id="total-price">0</span></strong>
+            <button class="checkout-btn" onclick="checkout()" id="checkout-btn">Checkout ✅</button>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         SUPPORT / CONTACT FORM SECTION
+         <form>, <input>, <select>, <textarea>, <label>
+         Full form with JS validation
+         ===================================================== -->
+    <section id="support" class="support" aria-label="Customer Support">
+        <h2>🎧 Support Center</h2>
+        <p class="section-sub">Got a question? Our team is here 24/7 to help you out!</p>
+
+        <div class="support-wrap">
+
+            <!-- FAQ accordion (left side) -->
+            <div class="faq-box">
+                <h3>Frequently Asked Questions</h3>
+
+                <!-- FAQ items — each uses details/summary (semantic HTML5) -->
+                <details class="faq-item">
+                    <summary class="faq-q">How do I track my order?</summary>
+                    <p class="faq-a">After placing an order, you'll receive a tracking link via SMS and email within 2 hours. You can also check your order status in the "My Orders" section.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-q">What is the return policy?</summary>
+                    <p class="faq-a">We offer a hassle-free 7-day return policy on all products. Simply raise a return request and our team will arrange a pickup from your doorstep.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-q">Are the products covered by warranty?</summary>
+                    <p class="faq-a">Yes! All products sold on Volt Electronics carry manufacturer warranty. Laptops and phones typically have 1-year warranty. Accessories have 6 months.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-q">Can I use multiple gift cards?</summary>
+                    <p class="faq-a">Absolutely! You can stack up to 3 gift cards in a single order. Simply enter each code one by one at checkout.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary class="faq-q">Is EMI available on all products?</summary>
+                    <p class="faq-a">No-cost EMI is available on orders above ₹5,000 using select credit cards. Options include 3, 6, and 12-month plans with zero processing fee.</p>
+                </details>
+
+                <!-- Contact details (definition list — semantic HTML) -->
+                <h3 style="margin-top:28px;">Contact Us Directly</h3>
+                <dl class="contact-dl">
+                    <dt>📞 Phone</dt>
+                    <dd><a href="tel:+918001234567">+91 800-123-4567</a></dd>
+                    <dt>📧 Email</dt>
+                    <dd><a href="mailto:support@voltelectronics.in">support@voltelectronics.in</a></dd>
+                    <dt>🕐 Hours</dt>
+                    <dd>Mon–Sun, 9 AM – 9 PM IST</dd>
+                </dl>
+            </div>
+
+            <!-- Contact Form (right side) -->
+            <div class="form-box">
+                <h3>Send Us a Message</h3>
+
+                <!-- <form> tag — starts the form -->
+                <!-- novalidate so we handle validation ourselves in JS -->
+                <form id="contact-form" class="contact-form" onsubmit="submitContactForm(event)" novalidate>
+
+                    <!-- Name field -->
+                    <!-- <label> connects to <input> via for="id" -->
+                    <div class="form-group">
+                        <label for="f-name">Full Name <span class="req">*</span></label>
+                        <input
+                            type="text"
+                            id="f-name"
+                            name="name"
+                            placeholder="e.g. Priya Sharma"
+                            aria-label="Your full name"
+                            autocomplete="name"
+                        >
+                        <span class="field-error" id="err-name"></span>
+                    </div>
+
+                    <!-- Email field -->
+                    <div class="form-group">
+                        <label for="f-email">Email Address <span class="req">*</span></label>
+                        <input
+                            type="email"
+                            id="f-email"
+                            name="email"
+                            placeholder="e.g. priya@email.com"
+                            aria-label="Your email address"
+                            autocomplete="email"
+                        >
+                        <span class="field-error" id="err-email"></span>
+                    </div>
+
+                    <!-- Phone field (optional) -->
+                    <div class="form-group">
+                        <label for="f-phone">Phone Number <span class="opt">(optional)</span></label>
+                        <input
+                            type="tel"
+                            id="f-phone"
+                            name="phone"
+                            placeholder="e.g. 9876543210"
+                            aria-label="Your phone number"
+                            autocomplete="tel"
+                        >
+                    </div>
+
+                    <!-- Two fields in one row -->
+                    <div class="form-row">
+
+                        <!-- Category select/dropdown -->
+                        <div class="form-group">
+                            <label for="f-category">Category <span class="req">*</span></label>
+                            <!-- <select> creates a dropdown menu -->
+                            <select id="f-category" name="category" aria-label="Issue category">
+                                <option value="">-- Choose one --</option>
+                                <option value="order">Order &amp; Delivery</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="returns">Returns &amp; Refunds</option>
+                                <option value="giftcard">Gift Card Help</option>
+                                <option value="payment">Payment Issues</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <span class="field-error" id="err-category"></span>
+                        </div>
+
+                        <!-- Order ID field (optional) -->
+                        <div class="form-group">
+                            <label for="f-orderid">Order ID <span class="opt">(if applicable)</span></label>
+                            <input
+                                type="text"
+                                id="f-orderid"
+                                name="orderid"
+                                placeholder="e.g. VLT-20260001"
+                                aria-label="Your order ID"
+                            >
+                        </div>
+
+                    </div>
+
+                    <!-- Subject field -->
+                    <div class="form-group">
+                        <label for="f-subject">Subject <span class="req">*</span></label>
+                        <input
+                            type="text"
+                            id="f-subject"
+                            name="subject"
+                            placeholder="Brief description of your issue"
+                            aria-label="Subject of your message"
+                        >
+                        <span class="field-error" id="err-subject"></span>
+                    </div>
+
+                    <!-- Message textarea -->
+                    <div class="form-group">
+                        <label for="f-message">Message <span class="req">*</span></label>
+                        <!-- <textarea> = multi-line text input -->
+                        <textarea
+                            id="f-message"
+                            name="message"
+                            rows="5"
+                            placeholder="Tell us more about your issue or question — the more detail, the faster we can help!"
+                            aria-label="Your message"
+                        ></textarea>
+                        <span class="field-error" id="err-message"></span>
+                        <span class="char-count" id="char-count">0 / 500 characters</span>
+                    </div>
+
+                    <!-- Priority radio buttons -->
+                    <div class="form-group">
+                        <label>Priority</label>
+                        <div class="radio-group" role="radiogroup" aria-label="Message priority">
+                            <label class="radio-label">
+                                <input type="radio" name="priority" value="normal" checked> Normal
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="priority" value="urgent"> Urgent
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="priority" value="complaint"> Complaint
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Terms checkbox -->
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="f-terms" name="terms">
+                            I agree to the <a href="#about" class="inline-link">Terms &amp; Privacy Policy</a>
+                        </label>
+                        <span class="field-error" id="err-terms"></span>
+                    </div>
+
+                    <!-- Submit button -->
+                    <button type="submit" class="submit-btn" id="form-submit-btn">
+                        Send Message 📨
+                    </button>
+
+                    <!-- Success/error message shown after submit -->
+                    <div id="form-response" class="form-response" aria-live="polite"></div>
+
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         ABOUT SECTION
+         Semantic: <section>, <ul>, <img> with alt
+         ===================================================== -->
+    <section id="about" class="about" aria-label="About Volt Electronics">
+
+        <!-- Glowing circuit board image with overlay -->
+        <div class="about-img-wrap">
+            <img
+                src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=90"
+                alt="Glowing neon circuit board representing cutting-edge electronics technology"
+                class="about-img"
+                width="1200" height="380"
+            >
+            <div class="about-img-overlay">
+                <p class="about-img-label">⚡ Powering the Future</p>
+                <p class="about-img-sub">Cutting-edge tech. Unbeatable value. Delivered fast.</p>
+            </div>
+        </div>
+
+        <div class="about-content">
+            <h2>About ⚡ Volt Electronics</h2>
+            <p>We are a next-gen tech store bringing you the latest gadgets at unbeatable prices.</p>
+            <p>Fast delivery. Secure payments. 24/7 support. We've got you covered! 😊</p>
+
+            <!-- Stats row (flex list) -->
+            <ul class="about-stats" aria-label="Store statistics">
+                <li class="stat-box"><span class="stat-num">50K+</span><span class="stat-label">Happy Customers</span></li>
+                <li class="stat-box"><span class="stat-num">200+</span><span class="stat-label">Products</span></li>
+                <li class="stat-box"><span class="stat-num">24/7</span><span class="stat-label">Support</span></li>
+                <li class="stat-box"><span class="stat-num">5★</span><span class="stat-label">Rating</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- =====================================================
+         FOOTER — expanded with multiple columns
+         Semantic: <footer>, <nav>, <ul>, <li>, <a>
+         ===================================================== -->
+    <footer role="contentinfo">
+
+        <!-- Footer columns grid -->
+        <div class="footer-grid">
+
+            <!-- Column 1: Brand -->
+            <div class="footer-col">
+                <p class="footer-logo">⚡ VOLT Electronics</p>
+                <p class="footer-tagline">Next-Gen Tech, Delivered Today.</p>
+                <p class="footer-small">India's most trusted electronics store with genuine products and best prices.</p>
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div class="footer-col">
+                <h4 class="footer-heading">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#offers">Offers</a></li>
+                    <li><a href="#deals">Deals</a></li>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#giftcards">Gift Cards</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Categories -->
+            <div class="footer-col">
+                <h4 class="footer-heading">Categories</h4>
+                <ul class="footer-links">
+                    <li><a href="#shop">💻 Laptops</a></li>
+                    <li><a href="#shop">📱 Phones</a></li>
+                    <li><a href="#shop">🎧 Headphones</a></li>
+                    <li><a href="#shop">⌚ Smartwatches</a></li>
+                    <li><a href="#shop">🎮 Gaming</a></li>
+                    <li><a href="#shop">📷 Cameras</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Help & Contact -->
+            <div class="footer-col">
+                <h4 class="footer-heading">Help &amp; Contact</h4>
+                <ul class="footer-links">
+                    <li><a href="#support">📞 Call Us</a></li>
+                    <li><a href="#support">📧 Email Support</a></li>
+                    <li><a href="#support">💬 Send a Message</a></li>
+                    <li><a href="#reviews">⭐ Reviews</a></li>
+                    <li><a href="#about">ℹ️ About Us</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Footer bottom bar -->
+        <div class="footer-bottom">
+            <p class="footer-copy">&copy; 2026 Volt Electronics. All rights reserved.</p>
+            <p class="footer-made">Made with ❤️ for electronics lovers across India 🇮🇳</p>
+        </div>
+
+    </footer>
+
+    <!-- Toast notification popup -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- Scroll To Top button -->
+    <button id="scroll-top-btn" class="scroll-top-btn" onclick="scrollToTop()" aria-label="Scroll back to top">↑</button>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
